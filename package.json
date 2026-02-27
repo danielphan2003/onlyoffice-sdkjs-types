@@ -1,0 +1,65 @@
+{
+    "name": "@types/onlyoffice-sdkjs",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Type definitions and generator for ONLYOFFICE SDKJS",
+    "license": "AGPL-3.0",
+    "type": "commonjs",
+    "main": "dist/index.js",
+    "types": "types/global.d.ts",
+    "exports": {
+        "./word": "./types/word.d.ts",
+        "./cell": "./types/cell.d.ts",
+        "./slide": "./types/slide.d.ts",
+        "./pdf": "./types/pdf.d.ts",
+        "./config.schema": "./types/config.schema.json",
+        ".": "./types/global.d.ts"
+    },
+    "typesVersions": {
+        "*": {
+            "word": [
+                "types/word.d.ts"
+            ],
+            "cell": [
+                "types/cell.d.ts"
+            ],
+            "slide": [
+                "types/slide.d.ts"
+            ],
+            "pdf": [
+                "types/pdf.d.ts"
+            ],
+            "global": [
+                "types/global.d.ts"
+            ]
+        }
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.json",
+	"pregenerate": "pnpm build",
+        "generate": "node dist/generate.js",
+	"pretest": "pnpm build",
+        "test": "node dist/test.js",
+        "clean": "rm -rf dist types"
+    },
+    "engines": {
+        "node": ">=25",
+        "pnpm": ">=10"
+    },
+    "dependencies": {
+        "comment-parser": "^1.4.1",
+        "fast-glob": "^3.3.2"
+    },
+    "devDependencies": {
+        "@types/node": "^22.10.2",
+        "tsx": "^4.19.2",
+        "typescript": "^5.7.2"
+    },
+    "devEngines": {
+        "runtime": {
+            "name": "node",
+            "version": "^25.0.0",
+            "onFail": "download"
+        }
+    }
+}

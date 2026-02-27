@@ -1,0 +1,36 @@
+{
+    "name": "onlyoffice-ts-plugin",
+    "version": "0.1.0",
+    "private": true,
+    "description": "TypeScript template for ONLYOFFICE SDKJS plugins (Vite)",
+    "license": "AGPL-3.0",
+    "type": "module",
+    "scripts": {
+        "dev": "tsc && vite build --watch --mode development",
+        "build": "tsc && vite build",
+        "preview": "vite preview",
+        "serve": "vite"
+    },
+    "engines": {
+        "node": ">=25",
+        "pnpm": ">=10"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "typescript": "~5.9.3",
+        "vite": "^8.0.0-beta.13"
+    },
+    "devEngines": {
+        "runtime": {
+            "name": "node",
+            "version": "^25.0.0",
+            "onFail": "download"
+        }
+    },
+    "resolutions": {
+        "vite": "^8.0.0-beta.13"
+    },
+    "dependencies": {
+        "@onlyoffice/sdkjs-plugin-types": "link:/home/danie/src/github.com/ONLYOFFICE/sdkjs/tools/sdkjs-plugin-types"
+    }
+}

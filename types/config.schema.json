@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unpkg.com/@onlyoffice/sdkjs-plugin-types@0.1.0/types/config.schema.json",
+  "title": "ONLYOFFICE Plugin Config",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "basePath": {
+      "type": "string"
+    },
+    "baseUrl": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "guid": {
+      "type": "string"
+    },
+    "minVersion": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "nameLocale": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "variations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Variation"
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "guid",
+    "minVersion",
+    "name",
+    "variations"
+  ],
+  "$defs": {
+    "Variation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "buttons": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Button"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "descriptionLocale": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {}
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "EditorsSupport": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/editorType"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventType"
+          }
+        },
+        "icons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "initData": {
+          "type": "string"
+        },
+        "initDataType": {
+          "$ref": "#/$defs/initDataType"
+        },
+        "initOnSelectionChanged": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "isCustomWindow": {
+          "type": "boolean"
+        },
+        "isDisplayedInViewer": {
+          "type": "boolean"
+        },
+        "isInsideMode": {
+          "type": "boolean"
+        },
+        "isModal": {
+          "type": "boolean"
+        },
+        "isSystem": {
+          "type": "boolean"
+        },
+        "isUpdateOleOnResize": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "isViewer": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "isVisual": {
+          "type": "boolean"
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "events",
+        "icons",
+        "initData",
+        "initDataType",
+        "isCustomWindow",
+        "isSystem",
+        "url"
+      ]
+    },
+    "editorType": {
+      "type": "string",
+      "enum": [
+        "word",
+        "cell",
+        "slide",
+        "pdf"
+      ]
+    },
+    "initDataType": {
+      "type": "string",
+      "enum": [
+        "text",
+        "html",
+        "ole",
+        "desktop",
+        "destop-external",
+        "none",
+        "sign"
+      ]
+    },
+    "Button": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "isViewer": {
+          "type": "boolean"
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        },
+        "textLocale": {
+          "$ref": "#/$defs/localeTranslate"
+        }
+      },
+      "required": [
+        "text"
+      ]
+    },
+    "localeTranslate": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "EventType": {
+      "type": "string"
+    }
+  }
+}
